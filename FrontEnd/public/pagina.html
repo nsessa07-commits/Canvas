@@ -1,112 +1,129 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../styles/header.css">
-    <link rel="stylesheet" href="../styles/animacoes.css">
-    <script defer src="../js/formas.js"></script>
-    <script defer src="../js/assinatura.js"></script>
-    <script defer src="../js/animacoes.js"></script>
-    <script defer src="../js/navegacao.js"></script>
-    <title>Canvas</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../styles/header.css">
+  <link rel="stylesheet" href="../styles/graficos.css">
+  <link rel="stylesheet" href="../styles/animacoes.css">
+  <script defer src="../js/formas.js"></script>
+  <script defer src="../js/assinatura.js"></script>
+  <script defer src="../js/graficos.js"></script>
+  <script defer src="../js/animacoes.js"></script>
+  <script defer src="../js/navegacao.js"></script>
+  <title>Canvas</title>
 </head>
 <body>
-
- <header id="header">
+  <header id="header">
     <h1>Canvas</h1>
     <nav id="nav">
-        <ul>
-            <li><a href="#formas">Formas </a></li>
-            <li><a href="#assinatura">Assinatura </a></li>
-            <li><a href="#animacoes">Animação</a></li>
-
-        </ul>
+      <ul>
+        <li><a href="#formas">Formas</a></li>
+        <li><a href="#assinatura">Assinatura</a></li>
+        <li><a href="#graficos">Gráficos</a></li>
+        <li><a href="#animacoes">Animação</a></li>
+      </ul>
     </nav>
     <button id="menu-btn" type="button" aria-label="Abrir menu"
       aria-controls="nav" aria-expanded="false">☰</button>
- </header>
+  </header>
 
- <!-- primeiro passo que fizemos definimos a estrutura da primeira secao  adicionando um  canva
-  que servira de tela e os nossos inputs vao ser alterados para mostrar como o canva ira se comportar -->
- 
- <main>
- <section id="formas">
-  <h2>Formas, Coordenadas e Renderização</h2>
+  <main>
+    <section id="formas">
+      <h2>Formas, Coordenadas e Renderização</h2>
+      <div class="painel">
+        <canvas id="tela" width="500" height="400"></canvas>
+        <div class="controlos">
+          <label>Largura
+            <input type="range" id="largura" min="20" max="300" value="120">
+          </label>
+          <label>Rotação
+            <input type="range" id="rotacao" min="0" max="360" value="0">
+          </label>
+          <label>Cor
+            <input type="color" id="cor" value="#FF6B6B">
+          </label>
+        </div>
+      </div>
+    </section>
 
-  <div class="painel">
+    <section id="assinatura">
+      <h2>Assinatura Digital</h2>
+      <p>Desenha a tua assinatura na área abaixo.</p>
+      <canvas id="areaAssinatura" width="600" height="250"></canvas>
+      <div class="botoes">
+        <button id="btnLimpar">Limpar</button>
+        <button id="btnBaixar">Baixar PNG</button>
+      </div>
+    </section>
 
-    <canvas id="tela" width="500" height="400"></canvas>
+    <section id="graficos" class="hero-graficos">
+      <p class="etiqueta">Dados em tempo real</p>
+      <h2>Desempenho dos estudantes</h2>
+      <p class="descricao">Visualiza o progresso académico por curso e acompanha a distribuição das notas com gráficos feitos em Canvas.</p>
 
-    <div class="controlos">
-      <label>Largura
-        <input type="range" id="largura" min="20" max="300" value="120">
-      </label>
+      <div class="painel-graficos">
+        <article class="cartao-grafico cartao-grande">
+          <div class="cabecalho-cartao">
+            <div>
+              <span class="titulo-pequeno">Média por curso</span>
+              <h3>Notas do semestre</h3>
+            </div>
+            <select id="periodo" aria-label="Escolher período">
+              <option value="atual">Semestre atual</option>
+              <option value="anterior">Semestre anterior</option>
+            </select>
+          </div>
+          <canvas id="graficoBarras" width="760" height="380" aria-label="Gráfico de barras das médias por curso"></canvas>
+        </article>
 
-      <label>Rotação
-        <input type="range" id="rotacao" min="0" max="360" value="0">
-      </label>
+        <article class="cartao-grafico">
+          <div class="cabecalho-cartao">
+            <div>
+              <span class="titulo-pequeno">Distribuição</span>
+              <h3>Notas dos estudantes</h3>
+            </div>
+          </div>
+          <canvas id="graficoCircular" width="420" height="300" aria-label="Gráfico circular da distribuição das notas"></canvas>
+          <div id="legenda" class="legenda"></div>
+        </article>
+      </div>
 
-      <label>Cor
-        <input type="color" id="cor" value="#FF6B6B">
-      </label>
-    </div>
-  </div>
-</section>
-    
-    
+      <button id="btnAtualizar" class="botao-atualizar">Atualizar dados</button>
+    </section>
 
+    <section id="animacoes">
+      <div class="intro">
+        <h2>Animação</h2>
+        <p>
+          Dá vida às formas com movimento, rotação e órbitas. Ajusta a velocidade
+          ou pausa a animação para observar cada detalhe.
+        </p>
+      </div>
 
+      <section class="demo" aria-label="Demonstração de animações">
+        <canvas id="telaAnimacao" width="960" height="420"
+          aria-label="Uma bola salta, um quadrado roda e três círculos orbitam um centro."
+          role="img"></canvas>
 
+        <div class="controlos-animacao">
+          <button id="btnAnimacao" type="button" aria-pressed="true">
+            Pausar animação
+          </button>
+          <label for="velocidade">
+            Velocidade <output id="valorVelocidade" for="velocidade">1×</output>
+            <input type="range" id="velocidade" min="0.5" max="2" step="0.1" value="1">
+          </label>
+          <button id="btnReiniciar" class="botao-secundario" type="button">
+            Reiniciar
+          </button>
+        </div>
+      </section>
 
-<!-- Secção da assinatura -->
-<section id="assinatura">
-  <h2>Assinatura Digital</h2>
-  <p>Desenha a tua assinatura na área abaixo.</p>
-
-  <canvas id="areaAssinatura" width="600" height="250"></canvas>
-
-  <div class="botoes">
-    <button id="btnLimpar">Limpar</button>
-    <button id="btnBaixar">Baixar PNG</button>
-  </div>
-</section>
-
-<section id="animacoes">
-  <div class="intro">
-    <h2>Animação</h2>
-    <p>
-      Dá vida às formas com movimento, rotação e órbitas. Ajusta a velocidade
-      ou pausa a animação para observar cada detalhe.
-    </p>
-  </div>
-
-  <section class="demo" aria-label="Demonstração de animações">
-    <canvas id="telaAnimacao" width="960" height="420"
-      aria-label="Uma bola salta, um quadrado roda e três círculos orbitam um centro."
-      role="img"></canvas>
-
-    <div class="controlos-animacao">
-      <button id="btnAnimacao" type="button" aria-pressed="true">
-        Pausar animação
-      </button>
-
-      <label for="velocidade">
-        Velocidade <output id="valorVelocidade" for="velocidade">1×</output>
-        <input type="range" id="velocidade" min="0.5" max="2" step="0.1" value="1">
-      </label>
-
-      <button id="btnReiniciar" class="botao-secundario" type="button">
-        Reiniciar
-      </button>
-    </div>
-  </section>
-
-  <p class="nota">
-    A animação é desenhada a cada fotograma com <code>requestAnimationFrame</code>.
-  </p>
-</section>
-</main>
-
+      <p class="nota">
+        A animação é desenhada a cada fotograma com <code>requestAnimationFrame</code>.
+      </p>
+    </section>
+  </main>
 </body>
 </html>
