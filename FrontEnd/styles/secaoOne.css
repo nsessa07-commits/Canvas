@@ -1,0 +1,24 @@
+#formas {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.painel {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+#tela {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.controlos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
