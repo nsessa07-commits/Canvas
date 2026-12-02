@@ -49,6 +49,7 @@ area.addEventListener('pointerdown', comecar);
 area.addEventListener('pointermove', mover);
 area.addEventListener('pointerup', parar);
 area.addEventListener('pointerleave', parar);
+area.addEventListener('pointercancel', parar);
 
 
 

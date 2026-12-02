@@ -15,6 +15,10 @@
   font-family: 'Poppins', sans-serif;
 }
 
+html {
+  scroll-padding-top: 88px;
+}
+
 body {
   min-height: 100vh;          /* em vez de 100vw/100vh, que causam scroll horizontal */
   background: var(--bg);

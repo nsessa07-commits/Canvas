@@ -1,0 +1,144 @@
+#animacoes {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem;
+}
+
+.intro {
+  max-width: 650px;
+  margin-bottom: 2rem;
+}
+
+.intro .etiqueta {
+  margin-bottom: 0.6rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.intro h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+.intro > p:last-child,
+.nota {
+  color: #716961;
+  line-height: 1.7;
+}
+
+.demo {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(43, 38, 34, 0.06);
+}
+
+#telaAnimacao {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+.controlos-animacao {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.controlos-animacao button {
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.controlos-animacao button:hover {
+  transform: translateY(-2px);
+  background: #f45b5b;
+}
+
+.controlos-animacao button:focus-visible,
+.controlos-animacao input:focus-visible {
+  outline: 3px solid rgba(255, 107, 107, 0.4);
+  outline-offset: 3px;
+}
+
+.controlos-animacao button.botao-secundario {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+}
+
+.controlos-animacao label {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.25rem 0.7rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.controlos-animacao output {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.controlos-animacao input {
+  grid-column: 1 / -1;
+  width: min(230px, 55vw);
+  accent-color: var(--accent);
+}
+
+.nota {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.nota code {
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  #animacoes {
+    padding: 2.5rem 1rem;
+  }
+
+  .controlos-animacao {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .controlos-animacao label {
+    order: 1;
+    width: 100%;
+  }
+
+  .controlos-animacao input {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
