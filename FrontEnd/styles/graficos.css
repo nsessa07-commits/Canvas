@@ -1,0 +1,147 @@
+main {
+  min-height: calc(100vh - 72px);
+}
+
+.hero-graficos {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 4.5rem 2rem;
+  text-align: center;
+}
+
+.etiqueta {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero-graficos h2 {
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.descricao {
+  max-width: 680px;
+  margin: 1.2rem auto 2.5rem;
+  color: #71675f;
+  line-height: 1.7;
+}
+
+.painel-graficos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.8fr);
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.cartao-grafico {
+  min-width: 0;
+  padding: 1.4rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(43, 38, 34, 0.06);
+}
+
+.cabecalho-cartao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cabecalho-cartao h3 {
+  margin-top: 0.15rem;
+  font-size: 1.15rem;
+}
+
+.titulo-pequeno {
+  color: #948a80;
+  font-size: 0.78rem;
+}
+
+#periodo {
+  padding: 0.55rem 0.7rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.legenda {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding: 0 0.5rem;
+}
+
+.item-legenda {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #71675f;
+  font-size: 0.82rem;
+}
+
+.ponto-legenda {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.botao-atualizar {
+  margin-top: 1.8rem;
+  padding: 0.85rem 1.5rem;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.botao-atualizar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(255, 107, 107, 0.28);
+}
+
+@media (max-width: 900px) {
+  .painel-graficos {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-graficos {
+    padding-top: 3.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-graficos {
+    padding-inline: 1rem;
+  }
+
+  .cabecalho-cartao {
+    align-items: flex-start;
+  }
+
+  #periodo {
+    max-width: 150px;
+  }
+}
